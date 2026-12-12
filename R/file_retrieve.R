@@ -67,11 +67,9 @@ file_retrieve <-
             )
             if (url_failed) {
                 if (!grepl("tcga\\.recount_pred|gtex\\.recount_pred", url)) {
-                    warning(
-                        "The 'url' <",
-                        url,
-                        "> does not exist or is not available.",
-                        call. = FALSE
+                    cli::cli_warn(
+                        "This {.arg url} does not exist or is not available:
+                        {.url {url}}."
                     )
                 }
                 res <- as.character(NA)
@@ -80,14 +78,9 @@ file_retrieve <-
             }
         }
 
-        if (!methods::is(bfc, "BiocFileCache")) {
-            stop(
-                "'bfc' should be a BiocFileCache::BiocFileCache object.",
-                call. = FALSE
-            )
-        }
+        .check_bfc(bfc)
         if (verbose) {
-            message(Sys.time(), " caching file ", basename(url), ".")
+            cli::cli_inform(c("i" = "{format(Sys.time())} caching file {basename(url)}."))
         }
         res <- BiocFileCache::bfcrpath(
             bfc,

@@ -1,6 +1,6 @@
 Package: recount3
 Title: Explore and download data from the recount3 project
-Version: 1.25.1
+Version: 1.25.2
 Date: 2026-12-11
 Authors@R: 
     c(
@@ -37,14 +37,16 @@ Depends:
     SummarizedExperiment
 Imports:
     BiocFileCache,
+    cli (>= 3.6.0),
     data.table,
     GenomicRanges,
     httr,
     Matrix,
     methods,
     R.utils,
+    rlang (>= 1.0.0),
     rtracklayer,
     S4Vectors,
     sessioninfo,
     tools,
-    utils 
+    utils

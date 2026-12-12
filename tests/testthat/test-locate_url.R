@@ -85,7 +85,7 @@ test_that("Locating URLs works", {
             "data_sources/sra",
             "bw"
         ),
-        "You need to specify the 'sample' when type = 'bw'"
+        "You need to specify the `sample` when `type = 'bw'`"
     )
     expect_equivalent(
         locate_url(

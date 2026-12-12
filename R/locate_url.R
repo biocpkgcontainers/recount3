@@ -144,9 +144,9 @@ locate_url <-
         ## Check that sample exists when type == 'bw'
         if (type == "bw") {
             if (is.null(sample)) {
-                stop(
-                    "You need to specify the 'sample' when type = 'bw'.",
-                    call. = FALSE
+                cli::cli_abort(
+                    "You need to specify the {.arg sample} when
+                    {.code type = 'bw'}."
                 )
             }
         }

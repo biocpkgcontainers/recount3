@@ -78,10 +78,12 @@ project_homes <-
             ## Return result found
             return(homes_from_url)
         } else if (!file.exists(recount3_url)) {
-            stop(
-                "'recount3_url' is not a valid supported URL since it's missing the URL/<organism>/homes_index text file or 'recount3_url' is not an existing directory in your file system.",
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "{.arg recount3_url} is not a valid supported URL since it's
+                missing the {.file URL/<organism>/homes_index} text file, or
+                it is not an existing directory in your file system.",
+                "x" = "You supplied {.val {recount3_url}}."
+            ))
         }
 
         ## Define the base directories

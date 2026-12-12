@@ -130,10 +130,9 @@ create_rse_manual <- function(project,
 
     ## First the metadata which is the smallest
     if (verbose) {
-        message(
-            Sys.time(),
-            " downloading and reading the metadata."
-        )
+        cli::cli_inform(c(
+            "i" = "{format(Sys.time())} downloading and reading the metadata."
+        ))
     }
 
     metadata <- read_metadata(file_retrieve(
@@ -177,10 +176,10 @@ create_rse_manual <- function(project,
     }
 
     if (verbose) {
-        message(
-            Sys.time(),
-            " downloading and reading the feature information."
-        )
+        cli::cli_inform(c(
+            "i" = "{format(Sys.time())} downloading and reading the feature
+            information."
+        ))
     }
     ## Read the feature information
     if (type %in% c("gene", "exon")) {
@@ -211,15 +210,11 @@ create_rse_manual <- function(project,
     }
 
     if (verbose) {
-        message(
-            Sys.time(),
-            " downloading and reading the counts: ",
-            nrow(metadata),
-            ifelse(nrow(metadata) > 1, " samples", " sample"),
-            " across ",
-            length(feature_info),
-            " features."
-        )
+        cli::cli_inform(c(
+            "i" = "{format(Sys.time())} downloading and reading the counts:
+            {nrow(metadata)} sample{?s} across {length(feature_info)}
+            features."
+        ))
     }
     if (type %in% c("gene", "exon")) {
         counts <- read_counts(
@@ -245,10 +240,10 @@ create_rse_manual <- function(project,
         ))
 
         if (verbose) {
-            message(
-                Sys.time(),
-                " matching exon-exon junction counts with the metadata."
-            )
+            cli::cli_inform(c(
+                "i" = "{format(Sys.time())} matching exon-exon junction counts
+                with the metadata."
+            ))
         }
         ## The samples in the MM jxn table are not in the same order as the
         ## metadata!
@@ -268,10 +263,10 @@ create_rse_manual <- function(project,
 
     ## Build the RSE object
     if (verbose) {
-        message(
-            Sys.time(),
-            " constructing the RangedSummarizedExperiment (rse) object."
-        )
+        cli::cli_inform(c(
+            "i" = "{format(Sys.time())} constructing the
+            {.cls RangedSummarizedExperiment} ({.arg rse}) object."
+        ))
     }
 
     stopifnot(
