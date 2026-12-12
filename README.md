@@ -24,7 +24,7 @@ commit](https://bioconductor.org/shields/lastcommit/devel/bioc/recount3.svg)](ht
 [![Bioc
 dependencies](https://bioconductor.org/shields/dependencies/release/recount3.svg)](https://bioconductor.org/packages/release/bioc/html/recount3.html#since)
 [![Codecov test
-coverage](https://codecov.io/gh/LieberInstitute/recount3/branch/master/graph/badge.svg)](https://codecov.io/gh/LieberInstitute/recount3?branch=master)
+coverage](https://codecov.io/gh/LieberInstitute/recount3/branch/devel/graph/badge.svg)](https://codecov.io/gh/LieberInstitute/recount3?branch=devel)
 [![R build
 status](https://github.com/LieberInstitute/recount3/actions/workflows/check-bioc.yml/badge.svg)](https://github.com/LieberInstitute/recount3/actions/workflows/check-bioc.yml)
 [![r-universe](https://github.com/LieberInstitute/recount3/actions/workflows/r-universe.yml/badge.svg)](https://github.com/LieberInstitute/recount3/actions/workflows/r-universe.yml)
